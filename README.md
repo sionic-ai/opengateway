@@ -34,20 +34,54 @@ A collection of [Agent Skills](https://agentskills.io/home) for building with [O
   &nbsp;&nbsp;
   <img src="assets/models/gemini.svg" alt="Google Gemini" height="36">
   &nbsp;&nbsp;
-  <img src="assets/models/deepseek.svg" alt="DeepSeek" height="36">
+  <img src="assets/models/deepseek.svg" alt="DeepSeek" height="36"> <img src="https://img.shields.io/badge/%E2%9A%A1-UltraFast-ff6a00" alt="UltraFast" height="20" align="top">
   &nbsp;&nbsp;
   <img src="assets/models/qwen.svg" alt="Qwen" height="36">
   &nbsp;&nbsp;
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/kimi-dark.svg"><img src="assets/models/kimi.svg" alt="Kimi" height="36"></picture>
   &nbsp;&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/zai-dark.svg"><img src="assets/models/zai.svg" alt="Z.ai" height="36"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/zai-dark.svg"><img src="assets/models/zai.svg" alt="Z.ai" height="36"></picture> <img src="https://img.shields.io/badge/%E2%9A%A1-UltraFast-ff6a00" alt="UltraFast" height="20" align="top">
   &nbsp;&nbsp;
   <img src="assets/models/minimax.svg" alt="MiniMax" height="36">
   &nbsp;&nbsp;
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/xai-dark.svg"><img src="assets/models/xai.svg" alt="xAI" height="36"></picture>
+  &nbsp;&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/amazon-dark.svg"><img src="assets/models/amazon.svg" alt="Amazon" height="36"></picture> <img src="https://img.shields.io/badge/%E2%9A%A1-UltraFast-ff6a00" alt="UltraFast" height="20" align="top">
 </p>
 
-The catalog also includes models from Amazon and Sionic AI. It is the authoritative list, and it changes; `GET /v1/models` is the current one. Brand marks are from [lobe-icons](https://github.com/lobehub/lobe-icons) (MIT) and are the property of their owners; see [assets/models/SOURCE.md](assets/models/SOURCE.md).
+Makers marked <img src="https://img.shields.io/badge/%E2%9A%A1-UltraFast-ff6a00" alt="UltraFast" height="20"> have UltraFast variants (see below). The catalog also includes models from Sionic AI. It is the authoritative list, and it changes; `GET /v1/models` is the current one. Brand marks are from [lobe-icons](https://github.com/lobehub/lobe-icons) (MIT) and are the property of their owners; see [assets/models/SOURCE.md](assets/models/SOURCE.md).
+
+## UltraFast models
+
+<p align="center">
+  <img src="https://img.shields.io/badge/%E2%9A%A1%20UltraFast-~800%2B%20tok%2Fs-ff6a00?style=for-the-badge" alt="UltraFast: ~800+ tok/s">
+</p>
+
+UltraFast models are low-latency variants served and optimized by OpenGateway, at **~800+ tok/s** output speed. They keep their creator prefix, take the same requests as any other model, and need no extra flags.
+
+| | Model ID | Context |
+|---|---|---|
+| <img src="assets/models/deepseek.svg" alt="DeepSeek" height="20"> | `deepseek/deepseek-v4.1-flash-ultrafast` | 1M |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/zai-dark.svg"><img src="assets/models/zai.svg" alt="Z.ai" height="20"></picture> | `z-ai/glm-5.3-flash-ultrafast` | 1M |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/amazon-dark.svg"><img src="assets/models/amazon.svg" alt="Amazon" height="20"></picture> | `amazon/ergo-1.0-ultrafast` | 1M |
+
+All of them support Chat Completions, Responses, and Anthropic Messages, and cache prompts automatically. Each key has a per-model concurrency limit; see [models-and-routing.md](skills/opengateway-api/references/models-and-routing.md#ultrafast-models).
+
+Speed is a typical single-stream figure and varies with prompt length, cache hits, and load.
+
+## Eco models
+
+<p align="center">
+  <img src="https://img.shields.io/badge/%F0%9F%8C%B1%20Eco-up%20to%2090%25%20off-2ea44f?style=for-the-badge" alt="Eco: up to 90% off">
+</p>
+
+Eco models run the same weights as their UltraFast counterpart on a deployment tuned for total throughput instead of single-request speed. Output is the same model; you trade some latency for a much lower price. They fit batch jobs, background agents, evals, and anything that is not waiting on a human.
+
+| | Model ID | Pairs with | Context |
+|---|---|---|---|
+| <img src="assets/models/deepseek.svg" alt="DeepSeek" height="20"> | `deepseek/deepseek-v4.1-flash-eco` | `deepseek/deepseek-v4.1-flash-ultrafast` | 1M |
+
+Switching tiers is a one-line change of the `model` ID. Prices and discounts change; the `pricing` object in `GET /v1/models` is the current one.
 
 ## Installing
 

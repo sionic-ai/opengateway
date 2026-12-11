@@ -32,17 +32,17 @@ A collection of [Agent Skills](https://agentskills.io/home) for building with [O
   &nbsp;&nbsp;
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/anthropic-dark.svg"><img src="assets/models/anthropic.svg" alt="Anthropic" height="36"></picture>
   &nbsp;&nbsp;
-  <img src="assets/models/gemini.svg" alt="Google Gemini" height="36">
+  <picture><img src="assets/models/gemini.svg" alt="Google Gemini" height="36"></picture>
   &nbsp;&nbsp;
-  <img src="assets/models/deepseek.svg" alt="DeepSeek" height="36"> <img src="https://img.shields.io/badge/%E2%9A%A1-UltraFast-ff6a00" alt="UltraFast" height="20" align="top">
+  <picture><img src="assets/models/deepseek.svg" alt="DeepSeek" height="36"></picture> <img src="https://img.shields.io/badge/%E2%9A%A1-UltraFast-ff6a00" alt="UltraFast" height="20" align="top">
   &nbsp;&nbsp;
-  <img src="assets/models/qwen.svg" alt="Qwen" height="36">
+  <picture><img src="assets/models/qwen.svg" alt="Qwen" height="36"></picture>
   &nbsp;&nbsp;
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/kimi-dark.svg"><img src="assets/models/kimi.svg" alt="Kimi" height="36"></picture>
   &nbsp;&nbsp;
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/zai-dark.svg"><img src="assets/models/zai.svg" alt="Z.ai" height="36"></picture> <img src="https://img.shields.io/badge/%E2%9A%A1-UltraFast-ff6a00" alt="UltraFast" height="20" align="top">
   &nbsp;&nbsp;
-  <img src="assets/models/minimax.svg" alt="MiniMax" height="36">
+  <picture><img src="assets/models/minimax.svg" alt="MiniMax" height="36"></picture>
   &nbsp;&nbsp;
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/xai-dark.svg"><img src="assets/models/xai.svg" alt="xAI" height="36"></picture>
   &nbsp;&nbsp;
@@ -61,7 +61,7 @@ UltraFast models are low-latency variants served and optimized by OpenGateway, a
 
 | | Model ID | Context |
 |---|---|---|
-| <img src="assets/models/deepseek.svg" alt="DeepSeek" height="20"> | `deepseek/deepseek-v4.1-flash-ultrafast` | 1M |
+| <picture><img src="assets/models/deepseek.svg" alt="DeepSeek" height="20"></picture> | `deepseek/deepseek-v4.1-flash-ultrafast` | 1M |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/zai-dark.svg"><img src="assets/models/zai.svg" alt="Z.ai" height="20"></picture> | `z-ai/glm-5.3-flash-ultrafast` | 1M |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/amazon-dark.svg"><img src="assets/models/amazon.svg" alt="Amazon" height="20"></picture> | `amazon/ergo-1.0-ultrafast` | 1M |
 
@@ -79,7 +79,7 @@ Eco models run the same weights as their UltraFast counterpart on a deployment t
 
 | | Model ID | Pairs with | Context |
 |---|---|---|---|
-| <img src="assets/models/deepseek.svg" alt="DeepSeek" height="20"> | `deepseek/deepseek-v4.1-flash-eco` | `deepseek/deepseek-v4.1-flash-ultrafast` | 1M |
+| <picture><img src="assets/models/deepseek.svg" alt="DeepSeek" height="20"></picture> | `deepseek/deepseek-v4.1-flash-eco` | `deepseek/deepseek-v4.1-flash-ultrafast` | 1M |
 
 Switching tiers is a one-line change of the `model` ID. Prices and discounts change; the `pricing` object in `GET /v1/models` is the current one.
 

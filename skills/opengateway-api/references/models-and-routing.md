@@ -100,6 +100,10 @@ Each key has a per-model concurrency limit. When it is full the gateway rejects 
 
 That response is `429` with `Retry-After`. A separate overload condition is `529` with code `overloaded` and a `Retry-After` header. Honor the returned interval and cap your retries; see [errors.md](errors.md).
 
+## Eco models
+
+`-eco` models (for example `deepseek/deepseek-v4.1-flash-eco`) run the same weights as the matching `-ultrafast` model on a deployment tuned for total throughput. They are cheaper and slower per request, which suits batch jobs, background agents, and evals. Request shapes, endpoints, and errors are the same as UltraFast; moving between the two tiers is a change of the `model` ID only. Read current prices from the `pricing` object in `/v1/models` instead of hardcoding them.
+
 ## See also
 
 - [chat-completions.md](chat-completions.md)

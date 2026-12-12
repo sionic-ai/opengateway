@@ -36,6 +36,7 @@ UltraFast models cache prompts automatically. Keep system instructions and tool 
 import os
 import threading
 import time
+from email.utils import parsedate_to_datetime
 
 from openai import APIStatusError, OpenAI
 
@@ -48,9 +49,20 @@ client = OpenAI(
 MODEL = os.environ.get("OG_MODEL", "deepseek/deepseek-v4.1-flash-ultrafast")
 MAX_IN_FLIGHT = int(os.environ.get("OG_MAX_IN_FLIGHT", "4"))  # at or below your key's limit
 MAX_ATTEMPTS = 4
-RETRYABLE = {"concurrency_limit_exceeded", "overloaded"}
 
 slots = threading.BoundedSemaphore(MAX_IN_FLIGHT)
+
+
+def retry_delay(value: str) -> float:
+    if value.isascii() and value.isdigit() and len(value) < 16:
+        return float(value)
+    try:
+        deadline = parsedate_to_datetime(value)
+        if deadline.tzinfo is not None:
+            return max(0.0, deadline.timestamp() - time.time())
+    except (ValueError, TypeError, OverflowError, OSError):
+        pass
+    return 1.0  # missing or invalid header
 
 
 def ask(prompt: str) -> str:
@@ -63,13 +75,13 @@ def ask(prompt: str) -> str:
                 )
                 return resp.choices[0].message.content
             except APIStatusError as exc:
-                body = exc.body if isinstance(exc.body, dict) else {}
-                code = (body.get("error") or {}).get("code")
-                if exc.status_code not in (429, 529) or code not in RETRYABLE:
+                # The OpenAI SDK already unwraps the error envelope.
+                concurrency = exc.status_code == 429 and exc.code == "concurrency_limit_exceeded"
+                if not concurrency and exc.status_code != 529:
                     raise
                 if attempt == MAX_ATTEMPTS - 1:
                     raise
-                wait = float(exc.response.headers.get("Retry-After", "1"))
+                wait = retry_delay(exc.response.headers.get("Retry-After", "1"))
         time.sleep(wait)  # sleep outside the semaphore so other work can proceed
     raise RuntimeError("unreachable")
 ```

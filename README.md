@@ -124,29 +124,35 @@ rm -rf /tmp/opengateway-skills
 
 ### GitHub CLI (`gh skill`)
 
-Works with Claude Code, Cursor, OpenCode, Codex, Gemini CLI, Windsurf, and [many more agents](https://cli.github.com/manual/gh_skill_install). Requires [GitHub CLI](https://cli.github.com/) v2.90.0 or later.
-
-Install all OpenGateway skills:
+Requires [GitHub CLI](https://cli.github.com/) v2.90.0 or later. Install every OpenGateway skill for one agent, available in all projects:
 
 ```bash
-gh skill install sionic-ai/opengateway
+gh skill install sionic-ai/opengateway --all --agent claude-code --scope user
 ```
 
-#### Installing a single skill
-
-Pass the skill name as the second argument.
+This writes `~/.claude/skills/opengateway-*/`. Install a single skill into the current repository (`.claude/skills/` at project scope, the default):
 
 ```bash
-gh skill install sionic-ai/opengateway opengateway-api
+gh skill install sionic-ai/opengateway opengateway-api --agent claude-code
 ```
 
-By default skills install at project scope (inside the current git repo). To make a skill available across every project for your current agent, add `--scope user`:
+Change `--agent` for other agents; see the [flag reference](https://cli.github.com/manual/gh_skill_install). Without `--all` or a skill name, non-interactive mode only lists the skills.
+
+### Skills CLI (`npx skills`)
+
+Install every skill globally for one agent:
 
 ```bash
-gh skill install sionic-ai/opengateway opengateway-api --scope user
+npx skills add sionic-ai/opengateway --agent claude-code --global --yes
 ```
 
-To target a specific agent, add `--agent` (for example `--agent claude-code`, `--agent cursor`). See the [flag reference](https://cli.github.com/manual/gh_skill_install).
+Install a single skill into the current project:
+
+```bash
+npx skills add sionic-ai/opengateway --skill opengateway-api --agent claude-code --yes
+```
+
+Both commands write the same `.claude/skills/opengateway-*/` layout as `gh skill`.
 
 ## Skills
 

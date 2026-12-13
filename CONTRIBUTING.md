@@ -32,6 +32,8 @@ skills/
 - `SKILL.md` opens by telling the agent which reference to read for which question, then gives steps. Long tables live in `references/`.
 - Every relative link must resolve from the file that contains it.
 
+Before opening a pull request, run `python3 scripts/validate_skills.py` from the repository root to check skill frontmatter, relative Markdown links, and plugin JSON manifests. It requires no API key or dependencies beyond Python 3.9+.
+
 ## Writing rules
 
 - English only.

@@ -1,0 +1,46 @@
+name: README stat cards
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # Mondays at 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: stat-cards
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Regenerate stat cards
+        id: cards
+        run: |
+          python3 scripts/gen_stat_cards.py
+          if git diff --quiet -- assets/stats; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open or update the stat cards PR
+        if: steps.cards.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          base: main
+          branch: bot/stat-cards
+          add-paths: assets/stats/*.svg
+          commit-message: Update README stat cards
+          title: Update README stat cards
+          body: Refresh the README stat cards from the public OpenGateway model catalog.

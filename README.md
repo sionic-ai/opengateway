@@ -124,29 +124,7 @@ rm -rf /tmp/opengateway-skills
 
 ### GitHub CLI (`gh skill`)
 
-Works with Claude Code, Cursor, OpenCode, Codex, Gemini CLI, Windsurf, and [many more agents](https://cli.github.com/manual/gh_skill_install). Requires [GitHub CLI](https://cli.github.com/) v2.90.0 or later.
-
-Install all OpenGateway skills:
-
-```bash
-gh skill install sionic-ai/opengateway
-```
-
-#### Installing a single skill
-
-Pass the skill name as the second argument.
-
-```bash
-gh skill install sionic-ai/opengateway opengateway-api
-```
-
-By default skills install at project scope (inside the current git repo). To make a skill available across every project for your current agent, add `--scope user`:
-
-```bash
-gh skill install sionic-ai/opengateway opengateway-api --scope user
-```
-
-To target a specific agent, add `--agent` (for example `--agent claude-code`, `--agent cursor`). See the [flag reference](https://cli.github.com/manual/gh_skill_install).
+See the [GitHub CLI reference](https://cli.github.com/manual/gh_skill_install) for selecting skills, agents, and an installation scope. In non-interactive mode, passing only a repository lists its skills without installing them.
 
 ## Skills
 

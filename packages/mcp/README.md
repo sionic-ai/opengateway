@@ -26,21 +26,6 @@ In your MCP host, use `node` as the command and `/absolute/path/to/opengateway/p
 claude mcp add opengateway -- npx -y @opengateway/mcp
 ```
 
-### Cursor
-
-[Official Cursor MCP documentation](https://cursor.com/docs/context/mcp). Add to `.cursor/mcp.json` in your project or `~/.cursor/mcp.json` for your user:
-
-```json
-{
-  "mcpServers": {
-    "opengateway": {
-      "command": "npx",
-      "args": ["-y", "@opengateway/mcp"]
-    }
-  }
-}
-```
-
 ### Codex
 
 [Official Codex MCP documentation](https://developers.openai.com/codex/mcp#configure-with-configtoml). Codex uses TOML, not JSON. Add to `~/.codex/config.toml` or, in a trusted project, `.codex/config.toml`:

@@ -124,7 +124,35 @@ rm -rf /tmp/opengateway-skills
 
 ### GitHub CLI (`gh skill`)
 
-See the [GitHub CLI reference](https://cli.github.com/manual/gh_skill_install) for selecting skills, agents, and an installation scope. In non-interactive mode, passing only a repository lists its skills without installing them.
+Requires [GitHub CLI](https://cli.github.com/) v2.90.0 or later. Install every OpenGateway skill for one agent, available in all projects:
+
+```bash
+gh skill install sionic-ai/opengateway --all --agent claude-code --scope user
+```
+
+This writes `~/.claude/skills/opengateway-*/`. Install a single skill into the current repository (`.claude/skills/` at project scope, the default):
+
+```bash
+gh skill install sionic-ai/opengateway opengateway-api --agent claude-code
+```
+
+Change `--agent` for other agents; see the [flag reference](https://cli.github.com/manual/gh_skill_install). Without `--all` or a skill name, non-interactive mode only lists the skills.
+
+### Skills CLI (`npx skills`)
+
+Install every skill globally for one agent:
+
+```bash
+npx skills add sionic-ai/opengateway --agent claude-code --global --yes
+```
+
+Install a single skill into the current project:
+
+```bash
+npx skills add sionic-ai/opengateway --skill opengateway-api --agent claude-code --yes
+```
+
+Both commands write the same `.claude/skills/opengateway-*/` layout as `gh skill`.
 
 ## Skills
 

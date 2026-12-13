@@ -1,0 +1,31 @@
+name: Examples
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: examples
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install example dependencies
+        run: |
+          python3 -m pip install -r python/requirements.txt
+          npm ci --prefix typescript
+      - name: Run all examples against a loopback mock
+        run: make examples

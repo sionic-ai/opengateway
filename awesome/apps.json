@@ -1,0 +1,194 @@
+[
+  {
+    "name": "Aider",
+    "url": "https://aider.chat/",
+    "category": "coding-agent",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#aider",
+    "source": "https://aider.chat/docs/llms/openai-compat.html"
+  },
+  {
+    "name": "Claude Code",
+    "url": "https://code.claude.com/",
+    "category": "coding-agent",
+    "format": "anthropic-messages",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#claude-code-anthropic-messages",
+    "source": "https://code.claude.com/docs/en/llm-gateway-connect"
+  },
+  {
+    "name": "Codex CLI",
+    "url": "https://learn.chatgpt.com/docs/",
+    "category": "coding-agent",
+    "format": "openai-responses",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#codex-cli-openai-responses",
+    "source": "https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway"
+  },
+  {
+    "name": "Crush",
+    "url": "https://crush.charm.land/",
+    "category": "coding-agent",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#crush",
+    "source": "https://crush.charm.land/providers/custom/"
+  },
+  {
+    "name": "Goose",
+    "url": "https://github.com/aaif-goose/goose",
+    "category": "coding-agent",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#goose",
+    "source": "https://github.com/aaif-goose/goose/blob/main/documentation/docs/getting-started/providers.md"
+  },
+  {
+    "name": "Hermes Agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "category": "coding-agent",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#hermes-agent",
+    "source": "https://hermesagent.com/docs/integrations/providers"
+  },
+  {
+    "name": "Kimi CLI",
+    "url": "https://github.com/MoonshotAI/kimi-cli",
+    "category": "coding-agent",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#kimi-cli",
+    "source": "https://moonshotai.github.io/kimi-cli/en/configuration/providers.html"
+  },
+  {
+    "name": "OpenCode",
+    "url": "https://opencode.ai/",
+    "category": "coding-agent",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#opencode",
+    "source": "https://opencode.ai/docs/providers/"
+  },
+  {
+    "name": "OpenHands CLI",
+    "url": "https://docs.openhands.dev/openhands/usage/cli",
+    "category": "coding-agent",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#openhands-cli",
+    "source": "https://docs.openhands.dev/openhands/usage/cli/command-reference"
+  },
+  {
+    "name": "Pi",
+    "url": "https://github.com/earendil-works/pi",
+    "category": "coding-agent",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#pi",
+    "source": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md#configure-a-compatible-endpoint"
+  },
+  {
+    "name": "Qwen Code",
+    "url": "https://github.com/QwenLM/qwen-code",
+    "category": "coding-agent",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#qwen-code",
+    "source": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/"
+  },
+  {
+    "name": "Cline",
+    "url": "https://cline.bot/",
+    "category": "editor",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#cline",
+    "source": "https://docs.cline.bot/provider-config/openai-compatible"
+  },
+  {
+    "name": "Continue",
+    "url": "https://www.continue.dev/",
+    "category": "editor",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#continue",
+    "source": "https://docs.continue.dev/customize/model-providers/top-level/openai"
+  },
+  {
+    "name": "GitHub Copilot in VS Code (BYOK)",
+    "url": "https://code.visualstudio.com/docs/copilot/overview",
+    "category": "editor",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#github-copilot-in-vs-code-byok",
+    "source": "https://code.visualstudio.com/docs/agent-customization/model-providers"
+  },
+  {
+    "name": "Kilo Code",
+    "url": "https://kilo.ai/",
+    "category": "editor",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#kilo-code",
+    "source": "https://kilo.ai/docs/code-with-ai/agents/custom-models"
+  },
+  {
+    "name": "Roo Code",
+    "url": "https://github.com/RooCodeInc/Roo-Code",
+    "category": "editor",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#roo-code",
+    "source": "https://roocodeinc.github.io/Roo-Code/providers/openai-compatible/"
+  },
+  {
+    "name": "Zed",
+    "url": "https://zed.dev/",
+    "category": "editor",
+    "format": "openai-chat",
+    "setup": "../skills/opengateway-coding-agents/references/setup.md#zed",
+    "source": "https://zed.dev/docs/ai/use-api-access#openai-compatible"
+  },
+  {
+    "name": "LibreChat",
+    "url": "https://www.librechat.ai/",
+    "category": "chat-ui",
+    "format": "openai-chat",
+    "setup": null,
+    "source": "https://www.librechat.ai/docs/configuration/librechat_yaml/object_structure/custom_endpoint"
+  },
+  {
+    "name": "Open WebUI",
+    "url": "https://openwebui.com/",
+    "category": "chat-ui",
+    "format": "openai-chat",
+    "setup": null,
+    "source": "https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-openai-compatible/"
+  },
+  {
+    "name": "LangChain",
+    "url": "https://docs.langchain.com/",
+    "category": "framework",
+    "format": "openai-chat",
+    "setup": null,
+    "source": "https://docs.langchain.com/oss/python/integrations/chat/openai"
+  },
+  {
+    "name": "LlamaIndex",
+    "url": "https://www.llamaindex.ai/",
+    "category": "framework",
+    "format": "openai-chat",
+    "setup": null,
+    "source": "https://developers.llamaindex.ai/python/framework-api-reference/llms/openai_like/"
+  },
+  {
+    "name": "Vercel AI SDK (OpenGateway provider)",
+    "url": "../packages/ai-sdk-provider",
+    "category": "framework",
+    "format": "openai-chat",
+    "setup": null,
+    "source": "https://ai-sdk.dev/providers/openai-compatible-providers"
+  },
+  {
+    "name": "Dify",
+    "url": "https://dify.ai/",
+    "category": "automation",
+    "format": "openai-chat",
+    "setup": null,
+    "source": "https://github.com/langgenius/dify-official-plugins/blob/main/models/openai_api_compatible/README.md"
+  },
+  {
+    "name": "n8n",
+    "url": "https://n8n.io/",
+    "category": "automation",
+    "format": "openai-chat",
+    "setup": null,
+    "source": "https://docs.n8n.io/integrations/builtin/credentials/custommodelendpoint"
+  }
+]

@@ -1,0 +1,31 @@
+name: Awesome list
+
+on:
+  pull_request:
+    paths:
+      - 'awesome/**'
+      - 'scripts/gen_awesome.py'
+      - 'scripts/test_gen_awesome.py'
+      - 'skills/opengateway-coding-agents/references/setup.md'
+      - 'packages/**'
+      - '.github/workflows/awesome.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  awesome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Test generator
+        run: python3 -m unittest scripts/test_gen_awesome.py -v
+      - name: Check generated list
+        run: python3 scripts/gen_awesome.py --check

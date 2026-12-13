@@ -36,7 +36,7 @@ jobs:
           fi
       - name: Open or update the stat cards PR
         if: steps.cards.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           base: main
           branch: bot/stat-cards

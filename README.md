@@ -21,7 +21,7 @@
   <a href="https://opengateway.ai/docs"><img src="https://img.shields.io/badge/Docs-read-1a1f24?style=for-the-badge&labelColor=5aa8f5" alt="Docs"></a>
   <a href="https://opengateway.ai/models"><img src="https://img.shields.io/badge/Models-catalog-1a1f24?style=for-the-badge&labelColor=22d3ee" alt="Models"></a>
   <a href="https://x.com/OpenGatewayai"><img src="https://img.shields.io/badge/@OpenGatewayai-1a1f24?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
-  <a href="https://discord.gg/Bhsne4VPce"><img src="https://img.shields.io/badge/Discord-Join-5aa8f5?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="https://discord.gg/Bhsne4VPce"><img src="https://img.shields.io/badge/Discord-5aa8f5?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
 <p align="center">

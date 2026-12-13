@@ -1,0 +1,12 @@
+{
+  "name": "opengateway-typescript-examples",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "openai": "6.15.0",
+    "tsx": "4.23.16"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3"
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "openai/gpt-image-2.6-flare",
+      "object": "model",
+      "created": 1700000000,
+      "owned_by": "openai",
+      "status": "active",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "endpoints": [
+        "images_generations",
+        "images_edits"
+      ],
+      "providers": [
+        {
+          "id": "openai",
+          "region": "global"
+        }
+      ],
+      "pricing": {
+        "prompt": "0.000005",
+        "completion": "0.00003",
+        "input_cache_read": "0.00000125",
+        "list": {
+          "prompt": "0.000005",
+          "completion": "0.00003",
+          "input_cache_read": "0.00000125"
+        },
+        "source": "LIST",
+        "team_discount_stackable": true
+      }
+    },
+    {
+      "id": "google/gemini-3.1-flash-image",
+      "object": "model",
+      "created": 1700000000,
+      "owned_by": "google",
+      "status": "active",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "endpoints": [
+        "images_generations",
+        "images_edits"
+      ],
+      "providers": [
+        {
+          "id": "google-vertex",
+          "region": "global"
+        }
+      ],
+      "context_window": 65536,
+      "pricing": {
+        "prompt": "0.0000005",
+        "completion": "0.000003",
+        "input_cache_read": "0.00000005",
+        "list": {
+          "prompt": "0.0000005",
+          "completion": "0.000003",
+          "input_cache_read": "0.00000005"
+        },
+        "source": "LIST",
+        "team_discount_stackable": true
+      }
+    },
+    {
+      "id": "minimax/MiniMax-H3",
+      "object": "model",
+      "created": 1700000000,
+      "owned_by": "minimax",
+      "status": "active",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "video"
+        ]
+      },
+      "endpoints": [
+        "videos"
+      ],
+      "providers": [
+        {
+          "id": "minimax",
+          "region": "global"
+        }
+      ],
+      "pricing": {
+        "prompt": "0",
+        "completion": "0",
+        "list": {
+          "prompt": "0",
+          "completion": "0",
+          "video_per_second": {
+            "2K": "0.13",
+            "480P": "0.038",
+            "768P": "0.08"
+          }
+        },
+        "source": "LIST",
+        "team_discount_stackable": true,
+        "video_per_second": {
+          "2K": "0.13",
+          "480P": "0.038",
+          "768P": "0.08"
+        }
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-ultrafast",
+      "object": "model",
+      "created": 1700000000,
+      "owned_by": "deepseek",
+      "status": "active",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "endpoints": [
+        "chat_completions",
+        "messages",
+        "responses"
+      ],
+      "providers": [
+        {
+          "id": "sionic-ai",
+          "region": "global"
+        }
+      ],
+      "context_window": 1000000,
+      "max_output_tokens": 65536,
+      "pricing": {
+        "prompt": "0.00000009",
+        "completion": "0.00000036",
+        "input_cache_read": "0.0000000018",
+        "list": {
+          "prompt": "0.0000003",
+          "completion": "0.0000012",
+          "input_cache_read": "0.000000006"
+        },
+        "discount_percent": "70",
+        "source": "SCHEDULE_FIXED",
+        "team_discount_stackable": true,
+        "until": "2026-12-14T01:00:00Z",
+        "next": {
+          "at": "2026-12-14T01:00:00Z",
+          "until": "2026-12-14T04:00:00Z",
+          "prompt": "0.00000021",
+          "completion": "0.00000084",
+          "input_cache_read": "0.0000000042",
+          "discount_percent": "30",
+          "source": "SCHEDULE_FIXED",
+          "team_discount_stackable": true
+        }
+      },
+      "reasoning": {
+        "supported_efforts": null,
+        "default_effort": "high"
+      }
+    },
+    {
+      "id": "sionic-ai/qwen3-tts-1.7b",
+      "object": "model",
+      "created": 1700000000,
+      "owned_by": "sionic-ai",
+      "status": "active",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "audio"
+        ]
+      },
+      "endpoints": [
+        "audio_speech"
+      ],
+      "providers": [
+        {
+          "id": "sionic-ai",
+          "region": "global"
+        }
+      ],
+      "pricing": {
+        "prompt": "0",
+        "completion": "0",
+        "list": {
+          "prompt": "0",
+          "completion": "0"
+        },
+        "source": "LIST",
+        "team_discount_stackable": true
+      }
+    },
+    {
+      "id": "sionic-ai/decider-4b",
+      "object": "model",
+      "created": 1700000000,
+      "owned_by": "sionic-ai",
+      "status": "active",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "decision"
+        ]
+      },
+      "endpoints": [
+        "decisions"
+      ],
+      "providers": [
+        {
+          "id": "sionic-ai",
+          "region": "global"
+        }
+      ],
+      "context_window": 65536,
+      "pricing": {
+        "prompt": "0.0000000042",
+        "completion": "0",
+        "list": {
+          "prompt": "0.000000042",
+          "completion": "0"
+        },
+        "discount_percent": "90",
+        "source": "MODEL_PERCENT",
+        "team_discount_stackable": true
+      }
+    },
+    {
+      "id": "sionic-ai/comsat-embed-ko-8b-preview",
+      "object": "model",
+      "created": 1700000000,
+      "owned_by": "sionic-ai",
+      "status": "active",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "embedding"
+        ]
+      },
+      "endpoints": [
+        "embeddings"
+      ],
+      "providers": [
+        {
+          "id": "sionic-ai",
+          "region": "global"
+        }
+      ],
+      "pricing": {
+        "prompt": "0.00000008",
+        "completion": "0",
+        "list": {
+          "prompt": "0.00000008",
+          "completion": "0"
+        },
+        "source": "LIST",
+        "team_discount_stackable": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "@opengateway/ai-sdk-provider",
+  "version": "0.0.0",
+  "private": true,
+  "description": "OpenGateway provider for the Vercel AI SDK",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "ai": "7.1.5"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "3.0.105",
+    "@ai-sdk/provider-utils": "5.0.92"
+  },
+  "devDependencies": {
+    "@types/json-schema": "7.0.15",
+    "@types/node": "22.20.8",
+    "ai": "7.1.5",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

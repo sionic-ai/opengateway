@@ -164,6 +164,18 @@ Skills are contextual and load based on the conversation. When a request matches
 | [opengateway-migrate-from-openrouter](skills/opengateway-migrate-from-openrouter/SKILL.md) | Moving an existing OpenRouter integration to OpenGateway: base URL and path changes, model ID differences, unsupported OpenRouter-only features, and what to use instead |
 | [opengateway-ultrafast-eco](skills/opengateway-ultrafast-eco/SKILL.md) | Choosing between UltraFast (`-ultrafast`) and Eco (`-eco`) IDs by who is waiting, sizing per-model concurrency, retrying `429 concurrency_limit_exceeded` and `529 overloaded` with `Retry-After`, and the 256K input-price band |
 | [opengateway-decisions](skills/opengateway-decisions/SKILL.md) | Asking typed questions and getting probabilities back instead of generated text: `noul`, `choice`, and `score` questions, question design, image input with `jev-omni`, and gating thresholds in code |
+| [opengateway-models](skills/opengateway-models/SKILL.md) | Picking a model from the live catalog: filtering `GET /v1/models` by endpoint, modality, context and price, reading per-token prices and discounts, and what `deprecated` and `retired` mean |
+| [opengateway-media](skills/opengateway-media/SKILL.md) | Video generation, text to speech, speech to text, and embeddings: the model for each endpoint, request shapes, job polling, and errors |
+| [opengateway-coding-agents](skills/opengateway-coding-agents/SKILL.md) | Pointing Claude Code, Codex, OpenCode, Cline, Aider, Zed and other coding agents at OpenGateway, with per-agent config sourced from each agent's docs |
+
+## More in this repository
+
+| Path | What it is |
+|------|------------|
+| [examples/](examples/README.md) | Runnable curl, Python and TypeScript examples (chat, streaming, fallbacks, decisions, images, UltraFast/Eco) and a Claude Code status line. `make examples` runs them against a local mock, no key needed. |
+| [packages/ai-sdk-provider/](packages/ai-sdk-provider/README.md) | OpenGateway provider for the Vercel AI SDK, with `fallbacks` and UltraFast/Eco helpers. Not published to npm yet. |
+| [packages/mcp/](packages/mcp/README.md) | Stdio MCP server with `list_models`, `get_model` and `decide` tools. Not published to npm yet. |
+| [awesome/](awesome/README.md) | Apps and tools that work with OpenGateway, each with a documented custom endpoint setting. |
 
 ## Quickstart
 

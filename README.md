@@ -10,9 +10,23 @@
 </p>
 
 <p align="center">
-  <a href="https://opengateway.ai/docs"><img src="https://img.shields.io/badge/docs-opengateway.ai-blue" alt="Docs"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/base%20url-apis.opengateway.ai%2Fv1-lightgrey" alt="Base URL: https://apis.opengateway.ai/v1">
+  <a href="https://opengateway.ai/models"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats/stat-models-dark.svg"><img src="assets/stats/stat-models-light.svg" alt="Models in the catalog" width="208"></picture></a>
+  <a href="https://opengateway.ai/models"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats/stat-makers-dark.svg"><img src="assets/stats/stat-makers-light.svg" alt="Model makers" width="208"></picture></a>
+  <a href="#ultrafast-models"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats/stat-ultrafast-dark.svg"><img src="assets/stats/stat-ultrafast-light.svg" alt="UltraFast models" width="208"></picture></a>
+  <a href="#ultrafast-models"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats/stat-speed-dark.svg"><img src="assets/stats/stat-speed-light.svg" alt="800+ tok/s on UltraFast" width="208"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://opengateway.ai"><img src="https://img.shields.io/badge/Website-opengateway.ai-1a1f24?style=for-the-badge&labelColor=5aa8f5" alt="Website"></a>
+  <a href="https://opengateway.ai/docs"><img src="https://img.shields.io/badge/Docs-opengateway.ai%2Fdocs-1a1f24?style=for-the-badge&labelColor=5aa8f5" alt="Docs"></a>
+  <a href="https://opengateway.ai/models"><img src="https://img.shields.io/badge/Models-catalog-1a1f24?style=for-the-badge&labelColor=22d3ee" alt="Models"></a>
+  <a href="https://x.com/OpenGatewayai"><img src="https://img.shields.io/badge/@OpenGatewayai-1a1f24?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://discord.gg/Bhsne4VPce"><img src="https://img.shields.io/badge/Discord-Join-5aa8f5?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/base%20url-apis.opengateway.ai%2Fv1-1a1f24?labelColor=5aa8f5" alt="Base URL: https://apis.opengateway.ai/v1">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-1a1f24?labelColor=22d3ee" alt="License: MIT"></a>
 </p>
 
 <p align="center">

@@ -79,4 +79,4 @@ npm run build
 
 Tests use fixture data and a loopback fixture server; no OpenGateway API key is needed.
 
-To release, push a tag `mcp-vX.Y.Z`. The `MCP Release` workflow tests, bundles, and attaches `opengateway-mcp.mjs` to a GitHub release.
+To release, push a tag `mcp-vX.Y.Z`. The `MCP Release` workflow tests and bundles it and uploads `opengateway-mcp.mjs` with its sha256 as a workflow artifact. Attach both to the release with `gh release create mcp-vX.Y.Z opengateway-mcp.mjs opengateway-mcp.mjs.sha256`.

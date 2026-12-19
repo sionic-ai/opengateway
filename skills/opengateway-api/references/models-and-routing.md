@@ -90,7 +90,7 @@ Which entries you get varies by endpoint and model adapter. `/v1/messages` does 
 
 ## UltraFast models
 
-Some models are OpenGateway-optimized low-latency variants, listed under "Optimized by OpenGateway" on the model page. They keep their creator prefix (for example `deepseek/deepseek-v4.1-flash-ultrafast`). They support Chat Completions, Messages, and Responses, accept long context windows, and cache prompts automatically.
+Some models are OpenGateway-optimized low-latency variants, listed under "Optimized by OpenGateway" on the model page. They keep their creator prefix (for example `deepseek/deepseek-v4.1-flash-ultrafast` and `amazon/ergo-1.0-ultrafast`). They support Chat Completions, Messages, and Responses, accept long context windows, and cache prompts automatically.
 
 Each key has a per-model concurrency limit. When it is full the gateway rejects the request before it leaves:
 

@@ -33,3 +33,12 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - run: npm run bundle
+      - name: Smoke-test the single-file bundle
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+            | (cd "$RUNNER_TEMP" && timeout 15 node "$GITHUB_WORKSPACE/packages/mcp/bundle/opengateway-mcp.mjs") \
+            | grep -q '"list_models"'

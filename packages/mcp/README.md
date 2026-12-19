@@ -2,28 +2,26 @@
 
 A local stdio MCP server for discovering OpenGateway models and requesting typed decisions. It does not expose chat completion tools.
 
-## Run from this checkout (unpublished)
+## Install
 
-Use Node.js 22.12 or later. From the repository root:
+Needs Node.js 22.12 or later. Download the single-file server from the latest release; no npm install:
 
 ```sh
-cd packages/mcp
-npm ci
-npm run build
+mkdir -p ~/.opengateway
+curl -fsSL https://github.com/sionic-ai/opengateway/releases/latest/download/opengateway-mcp.mjs \
+  -o ~/.opengateway/opengateway-mcp.mjs
 ```
 
-In your MCP host, use `node` as the command and `/absolute/path/to/opengateway/packages/mcp/dist/index.js` as the single argument. The process speaks MCP on stdout and is intended to be launched by the host, not used as an interactive shell command.
+Each release also has `opengateway-mcp.mjs.sha256`. Re-run the same command to update.
 
-## Host setup (after npm publish)
-
-`@opengateway/mcp` is **not published**. Use the checkout instructions above today. The future package entry point is `opengateway-mcp`.
+The server speaks MCP on stdout and is meant to be launched by your MCP host, not run by hand. Hosts below take `node` as the command and the file as its argument. JSON and TOML configs do not expand `~`, so write the absolute path (`echo ~/.opengateway/opengateway-mcp.mjs` prints it).
 
 ### Claude Code
 
 [Official Claude Code MCP documentation](https://code.claude.com/docs/en/mcp#option-3-add-a-local-stdio-server)
 
 ```sh
-claude mcp add opengateway -- npx -y @opengateway/mcp
+claude mcp add opengateway -- node ~/.opengateway/opengateway-mcp.mjs
 ```
 
 ### Codex
@@ -32,8 +30,8 @@ claude mcp add opengateway -- npx -y @opengateway/mcp
 
 ```toml
 [mcp_servers.opengateway]
-command = "npx"
-args = ["-y", "@opengateway/mcp"]
+command = "node"
+args = ["/absolute/path/to/.opengateway/opengateway-mcp.mjs"]
 ```
 
 To forward `OPENGATEWAY_API_KEY` from the Codex environment, add `env_vars = ["OPENGATEWAY_API_KEY"]` in that table.
@@ -49,12 +47,16 @@ To forward `OPENGATEWAY_API_KEY` from the Codex environment, add `env_vars = ["O
     "servers": {
       "opengateway": {
         "type": "local",
-        "command": ["npx", "-y", "@opengateway/mcp"]
+        "command": ["node", "/absolute/path/to/.opengateway/opengateway-mcp.mjs"]
       }
     }
   }
 }
 ```
+
+### From a checkout
+
+`npm ci && npm run bundle` in `packages/mcp` writes the same file to `bundle/opengateway-mcp.mjs`. `npm run build` gives the unbundled `dist/index.js`, which needs `node_modules` next to it. The package is not published to npm.
 
 ## Tools
 
@@ -76,3 +78,5 @@ npm run build
 ```
 
 Tests use fixture data and a loopback fixture server; no OpenGateway API key is needed.
+
+To release, push a tag `mcp-vX.Y.Z`. The `MCP Release` workflow tests, bundles, and attaches `opengateway-mcp.mjs` to a GitHub release.

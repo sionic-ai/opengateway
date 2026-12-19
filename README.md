@@ -39,6 +39,15 @@
 
 A collection of [Agent Skills](https://agentskills.io/home) for building with [OpenGateway](https://opengateway.ai). Each skill gives a coding agent the request shapes, model ID rules, endpoints, and error behavior it needs to call OpenGateway correctly instead of guessing from memory.
 
+## Which one should I use?
+
+| You want to | Use |
+|---|---|
+| Call models from your own code | Any OpenAI SDK with `base_url` set to `https://apis.opengateway.ai/v1` ([Quickstart](#quickstart)) |
+| Let a coding agent wire up OpenGateway for you | The [skills](#skills) |
+| Build a TypeScript app on the Vercel AI SDK | [packages/ai-sdk-provider](packages/ai-sdk-provider/README.md), for `fallbacks` and UltraFast/Eco helpers |
+| Give an agent tools to search the catalog and ask decisions | [packages/mcp](packages/mcp/README.md), one `curl` to install |
+
 ## Supported model makers
 
 <p align="center">
@@ -96,6 +105,14 @@ Eco models run the same weights as their UltraFast counterpart on a deployment t
 
 Switching tiers is a one-line change of the `model` ID. Prices and discounts change; the `pricing` object in `GET /v1/models` is the current one.
 
+Some discounts follow a schedule. To see the current rate, when it ends, and what comes next (no key needed):
+
+```bash
+curl -s https://apis.opengateway.ai/v1/models | jq -r '.data[]
+  | select(.status == "active" and .pricing.until != null)
+  | "\(.id)  \(.pricing.discount_percent)% off until \(.pricing.until), then \(.pricing.next.discount_percent // "0")%"'
+```
+
 ## Installing
 
 These skills work with any agent that supports the Agent Skills standard, including Claude Code, Cursor, OpenCode, OpenAI Codex, and Pi.
@@ -113,7 +130,8 @@ For agents that support plugins, installing through the plugin system is recomme
 
 Add via **Settings > Rules > Add Rule > Remote Rule (Github)** with `sionic-ai/opengateway`.
 
-### OpenCode
+<details>
+<summary><b>OpenCode</b></summary>
 
 ```bash
 git clone https://github.com/sionic-ai/opengateway.git /tmp/opengateway-skills
@@ -121,7 +139,10 @@ cp -r /tmp/opengateway-skills/skills/* ~/.config/opencode/skills/
 rm -rf /tmp/opengateway-skills
 ```
 
-### GitHub CLI (`gh skill`)
+</details>
+
+<details>
+<summary><b>GitHub CLI (`gh skill`)</b></summary>
 
 Requires [GitHub CLI](https://cli.github.com/) v2.90.0 or later. Install every OpenGateway skill for one agent, available in all projects:
 
@@ -137,7 +158,10 @@ gh skill install sionic-ai/opengateway opengateway-api --agent claude-code
 
 Change `--agent` for other agents; see the [flag reference](https://cli.github.com/manual/gh_skill_install). Without `--all` or a skill name, non-interactive mode only lists the skills.
 
-### Skills CLI (`npx skills`)
+</details>
+
+<details>
+<summary><b>Skills CLI (`npx skills`)</b></summary>
 
 Install every skill globally for one agent:
 
@@ -152,6 +176,8 @@ npx skills add sionic-ai/opengateway --skill opengateway-api --agent claude-code
 ```
 
 Both commands write the same `.claude/skills/opengateway-*/` layout as `gh skill`.
+
+</details>
 
 ## Skills
 
@@ -172,8 +198,8 @@ Skills are contextual and load based on the conversation. When a request matches
 | Path | What it is |
 |------|------------|
 | [examples/](examples/README.md) | Runnable curl, Python and TypeScript examples (chat, streaming, fallbacks, decisions, images, UltraFast/Eco) and a Claude Code status line. `make examples` runs them against a local mock, no key needed. |
-| [packages/ai-sdk-provider/](packages/ai-sdk-provider/README.md) | OpenGateway provider for the Vercel AI SDK, with `fallbacks` and UltraFast/Eco helpers. Not published to npm yet. |
-| [packages/mcp/](packages/mcp/README.md) | Stdio MCP server with `list_models`, `get_model` and `decide` tools. Not published to npm yet. |
+| [packages/ai-sdk-provider/](packages/ai-sdk-provider/README.md) | OpenGateway provider for the Vercel AI SDK, with `fallbacks` and UltraFast/Eco helpers. Not published to npm yet; build it from this checkout. |
+| [packages/mcp/](packages/mcp/README.md) | Stdio MCP server with `list_models`, `get_model` and `decide` tools. Installs as a single file with `curl`. |
 | [awesome/](awesome/README.md) | Apps and tools that work with OpenGateway, each with a documented custom endpoint setting. |
 
 ## Quickstart

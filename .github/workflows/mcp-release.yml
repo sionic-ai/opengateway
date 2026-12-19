@@ -1,0 +1,35 @@
+name: MCP Release
+
+on:
+  push:
+    tags: ['mcp-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: packages/mcp
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: packages/mcp/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run bundle
+      - name: Publish the bundle as a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum bundle/opengateway-mcp.mjs | sed 's#bundle/##' > bundle/opengateway-mcp.mjs.sha256
+          gh release create "$GITHUB_REF_NAME" bundle/opengateway-mcp.mjs bundle/opengateway-mcp.mjs.sha256 \
+            --title "MCP server $GITHUB_REF_NAME" \
+            --notes "Single-file build of packages/mcp. Needs Node.js 22.12 or later. See packages/mcp/README.md."

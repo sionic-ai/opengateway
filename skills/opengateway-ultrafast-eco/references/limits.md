@@ -24,7 +24,7 @@ Parallel subagents in coding agents (Claude Code, Codex, OpenCode) are the usual
 
 ## Long-context band
 
-For `deepseek/deepseek-v4.1-flash-ultrafast` and `z-ai/glm-5.3-flash-ultrafast`, a request with more than 256K total input tokens is billed at twice the input-token price for the whole request. Cache-read input and output tokens are not surcharged. Check the model page for other models' bands.
+For `deepseek/deepseek-v4.1-flash-ultrafast`, a request with more than 256K total input tokens is billed at twice the input-token price for the whole request. Cache-read input and output tokens are not surcharged. Check the model page for other models' bands.
 
 ## Prompt caching
 

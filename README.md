@@ -54,7 +54,7 @@ A collection of [Agent Skills](https://agentskills.io/home) for building with [O
   &nbsp;&nbsp;
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/kimi-dark.svg"><img src="assets/models/kimi.svg" alt="Kimi" height="36"></picture>
   &nbsp;&nbsp;
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/zai-dark.svg"><img src="assets/models/zai.svg" alt="Z.ai" height="36"></picture> <img src="https://img.shields.io/badge/%E2%9A%A1-UltraFast-ff6a00" alt="UltraFast" height="20" align="top">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/zai-dark.svg"><img src="assets/models/zai.svg" alt="Z.ai" height="36"></picture>
   &nbsp;&nbsp;
   <picture><img src="assets/models/minimax.svg" alt="MiniMax" height="36"></picture>
   &nbsp;&nbsp;
@@ -76,7 +76,6 @@ UltraFast models are low-latency variants served and optimized by OpenGateway, a
 | | Model ID | Context |
 |---|---|---|
 | <picture><img src="assets/models/deepseek.svg" alt="DeepSeek" height="20"></picture> | `deepseek/deepseek-v4.1-flash-ultrafast` | 1M |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/zai-dark.svg"><img src="assets/models/zai.svg" alt="Z.ai" height="20"></picture> | `z-ai/glm-5.3-flash-ultrafast` | 1M |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="assets/models/amazon-dark.svg"><img src="assets/models/amazon.svg" alt="Amazon" height="20"></picture> | `amazon/ergo-1.0-ultrafast` | 1M |
 
 All of them support Chat Completions, Responses, and Anthropic Messages, and cache prompts automatically. Each key has a per-model concurrency limit; see [models-and-routing.md](skills/opengateway-api/references/models-and-routing.md#ultrafast-models).

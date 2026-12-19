@@ -18,7 +18,7 @@ Read [references/limits.md](references/limits.md) for the concurrency, overload,
 
 ## Steps
 
-1. **List the tiers that exist today.** `GET https://apis.opengateway.ai/v1/models` (no key). Keep entries whose `id` ends in `-ultrafast` or `-eco` and whose `status` is `active`. An Eco ID pairs with the UltraFast ID that has the same stem (`deepseek/deepseek-v4.1-flash-eco` and `deepseek/deepseek-v4.1-flash-ultrafast`). Not every UltraFast model has an Eco pair; do not build an Eco ID by string replacement without checking the catalog. Done when you have exact IDs for both tiers, or know that only one exists.
+1. **List the tiers that exist today.** `GET https://apis.opengateway.ai/v1/models` (no key). Keep entries whose `id` ends in `-ultrafast` or `-eco` and whose `status` is `active`. An Eco ID pairs with the UltraFast ID that has the same stem (`deepseek/deepseek-v4.1-flash-eco` and `deepseek/deepseek-v4.1-flash-ultrafast`). Not every UltraFast model has an Eco pair (`amazon/ergo-1.0-ultrafast` has none today); do not build an Eco ID by string replacement without checking the catalog. Done when you have exact IDs for both tiers, or know that only one exists.
 2. **Pick the tier by who waits.**
    - UltraFast: chat UIs, coding agents in an interactive session, tool loops where each step blocks the next, anything with a latency target.
    - Eco: batch generation, evals and benchmarks, offline labeling, background or scheduled agents, backfills.

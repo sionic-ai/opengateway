@@ -38,7 +38,7 @@ OpenRouter and OpenGateway both put many models behind one key and one base URL,
 
 8. **Remove app-attribution headers.** `HTTP-Referer` and `X-Title` are OpenRouter-specific. OpenGateway's attribution headers are `x-opengateway-user-id`, `x-opengateway-session-id`, and `x-sionic-task-id`, and they only label usage records.
 
-9. **Replace pricing lookups.** The OpenGateway catalog does not include prices. Anything that read OpenRouter's per-model pricing from `/models` needs another source; the model page on opengateway.ai is the reference for a human, and tooling should not depend on a price field that the API does not return.
+9. **Update pricing lookups.** `GET /v1/models` returns a `pricing` object per model, but its fields differ from OpenRouter's: top-level values are the current USD-per-token rates, `pricing.list` holds undiscounted rates, and `pricing.until`/`pricing.next` describe scheduled changes. Media models can bill by other units (for example `video_per_second`) and show `0` token rates. See [catalog filter recipes](../opengateway-models/references/filters.md).
 
 10. **Re-read the error handling.** OpenRouter passes provider errors through more loosely. OpenGateway classifies them: caller errors come back as the original `400`, transient upstream problems are retried across regions and targets, and infrastructure failures surface as an unclassified `500` rather than provider text. Branch on status and `error.code` as described in the api skill's errors reference.
 
@@ -84,6 +84,6 @@ If the code path used OpenRouter's Anthropic-compatible endpoint, point the Anth
 - [ ] `:suffix` variants removed
 - [ ] `transforms`, `plugins`, `provider`, `route`, `models`, `usage` request fields deleted
 - [ ] `HTTP-Referer` / `X-Title` removed
-- [ ] Price lookups no longer read a catalog price field
+- [ ] Price lookups read OpenGateway's `pricing` fields, not OpenRouter's
 - [ ] Error handling branches on status and `error.code`
 - [ ] Request/response logging records the request ID, model ID, status, and error code

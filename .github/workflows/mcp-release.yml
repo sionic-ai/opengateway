@@ -29,7 +29,7 @@ jobs:
         run: sha256sum bundle/opengateway-mcp.mjs | sed 's#bundle/##' > bundle/opengateway-mcp.mjs.sha256
       # The org IP allow list blocks hosted runners from the Releases API, so a
       # maintainer attaches these files with `gh release create` from an allowed network.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: opengateway-mcp-${{ github.ref_name }}
           path: |

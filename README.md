@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/opengateway-wordmark-dark.png">
-    <img src="assets/opengateway-wordmark.png" alt="OpenGateway" width="420">
+    <img src="assets/opengateway-wordmark.png" alt="OpenGateway" width="350">
   </picture>
 </p>
 
